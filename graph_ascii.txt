@@ -1,0 +1,177 @@
+
+================================================================================
+           RESEARCH GAP FINDING AGENT - LANGGRAPH VISUALIZATION
+                    Enhanced Multi-API Analysis Pipeline
+================================================================================
+
+                                    +----------+
+                                    |  START   |
+                                    +----+-----+
+                                         |
+                                         v
+                        +--------------------------------+
+                        |   generate_search_queries      |
+                        |   -------------------------    |
+                        |   * Input: user_query          |
+                        |   * Output: 4-5 search queries |
+                        |   * Optimized for APIs         |
+                        +---------------+----------------+
+                                        |
+                                        v
+                        +--------------------------------+
+                        |       collect_papers           |
+                        |   -------------------------    |
+                        |   * Plans PARALLEL API calls   |
+                        |   * Uses ALL THREE APIs:       |<--------------+
+                        |     - Semantic Scholar (30)    |               |
+                        |     - arXiv x2 (25+20) FAST!   |               |
+                        |     - OpenAlex (25)            |               |
+                        |   * Target: 50+ unique papers  |               |
+                        +---------------+----------------+               |
+                                        |                                |
+                                        v                                |
+                              +------------------+                        |
+                              | has tool_calls?  |                        |
+                              +--------+---------+                        |
+                                  yes/ | \no                              |
+                                     / |  \                               |
+                                    /  |   \                              |
+                                   v   |    v                             |
+              +------------------------+-----+                            |
+              |        execute_tools         |                            |
+              |   -------------------------  |                            |
+              |   Parallel API Execution:    |                            |
+              |   +---------------------+    |                            |
+              |   | Semantic Scholar    |    |                            |
+              |   | (citations, meta)   |    |                            |
+              |   +---------------------+    |                            |
+              |   +---------------------+    |                            |
+              |   | arXiv (FAST!)       |    |                            |
+              |   | (preprints, latest) |    |                            |
+              |   +---------------------+    |                            |
+              |   +---------------------+    |                            |
+              |   | OpenAlex            |    |                            |
+              |   | (cross-disciplinary)|    |                            |
+              |   +---------------------+    |                            |
+              |   * Extracts citations       |                            |
+              |   * Deduplicates by title    |----------------------------+
+              +--------------+---------------+     (loop if more tools)
+                             |
+                             | (when done collecting)
+                             v
+              +--------------------------------+
+              |   conduct_literature_review    |
+              |   -------------------------    |
+              |   * Synthesizes 50+ papers     |
+              |   * Identifies major themes    |
+              |   * Catalogs methodologies     |
+              |   * Analyzes temporal trends   |
+              |   * Maps research landscape    |
+              +---------------+----------------+
+                              |
+                              v
+              +--------------------------------+
+              |        analyze_papers          |
+              |   -------------------------    |
+              |   * Extracts key findings      |
+              |   * Documents methods          |
+              |   * Notes limitations          |
+              |   * Captures future work       |
+              |   * Identifies contradictions  |
+              +---------------+----------------+
+                              |
+                              v
+                    +------------------+
+                    | enough papers?   |
+                    +--------+---------+
+                        yes/ | \no
+                           / |  \
+                          /  |   \--------------------+
+                         v   |                        |
+              +--------------------------------+      |
+              |        identify_gaps           |      |
+              |   -------------------------    |      |
+              |   Gap Types Identified:        |      |
+              |   * Unanswered questions       |      |
+              |   * Methodological gaps        |      |
+              |   * Understudied areas         |      |
+              |   * Contradictions             |      |
+              |   * Emerging opportunities     |      |
+              |   * Scale & generalization     |      |
+              |   * Reproducibility issues     |      |
+              |   * Theoretical gaps           |      |
+              |                                |      |
+              |   NO LIMIT on gaps (7-15+)     |      |
+              |   Each gap: 3-5 paragraphs     |      |
+              |   Cites papers [1], [2]...     |      |
+              +---------------+----------------+      |
+                              |                      |
+                              v                      |
+              +--------------------------------+      |
+              |       generate_report          |      |
+              |   -------------------------    |      |
+              |   Publication-Quality Report:  |      |
+              |   1. Executive summary         |      |
+              |   2. Literature review         |      |
+              |   3. ALL gaps (detailed)       |      |
+              |   4. Research roadmap          |      |
+              |   5. Methodology note          |      |
+              |   6. Full references (40+)     |      |
+              +---------------+----------------+      |
+                              |                      |
+                              v                      |
+                         +--------+                  |
+                         |  END   |                  |
+                         +--------+                  |
+                                                     |
+                              +-----------------------+
+                              | (iterate: collect more papers)
+                              v
+                       Back to collect_papers
+
+
+================================================================================
+                              TOOLS AVAILABLE
+================================================================================
+  Tool Name                  | API              | Purpose                | Speed
+  ---------------------------------------------------------------------------
+  search_semantic_scholar    | Semantic Scholar | Primary paper search   | Medium
+  search_arxiv               | arXiv            | Preprints, ML/AI/Phys  | FAST
+  search_openalex            | OpenAlex         | Cross-disciplinary     | Medium
+  get_paper_details          | Semantic Scholar | Full paper metadata    | Fast
+  get_paper_references       | Semantic Scholar | Papers cited by target | Fast
+  get_paper_citations        | Semantic Scholar | Papers citing target   | Fast
+================================================================================
+
+================================================================================
+                              STATE SCHEMA
+================================================================================
+  Field               | Type                | Description
+  ---------------------------------------------------------------------------
+  messages            | list[AnyMessage]    | Conversation history (accumulates)
+  user_query          | str                 | Original research topic
+  search_queries      | list[str]           | Generated search queries (4-5)
+  collected_papers    | list[dict]          | Raw API responses
+  citations           | list[Citation]      | Structured paper citations (50+)
+  paper_analyses      | list[PaperSummary]  | Analyzed paper data
+  literature_review   | LiteratureReview    | Structured lit review
+  identified_gaps     | list[ResearchGap]   | ALL research gaps (7-15+)
+  final_report        | str                 | Publication-quality report
+  iteration_count     | int                 | Current iteration number
+  max_iterations      | int                 | Maximum allowed iterations
+================================================================================
+
+================================================================================
+                              GAP TYPES IDENTIFIED
+================================================================================
+  Type                       | Description
+  ---------------------------------------------------------------------------
+  unanswered_question        | Important questions not fully addressed
+  methodological             | Missing methods, datasets, or evaluations
+  understudied_area          | Topics with limited research
+  contradiction              | Conflicting findings needing resolution
+  emerging_opportunity       | New applications or directions
+  scale_gap                  | Studies not tested at scale
+  reproducibility            | Missing code/data or unclear methods
+  theoretical                | Missing frameworks or unexplained phenomena
+================================================================================

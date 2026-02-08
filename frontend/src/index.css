@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: #212121;
+  color: #ececec;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4a4a4a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a5a5a;
+}
+
+/* Markdown styling */
+.markdown-content h1 {
+  @apply text-2xl font-bold mt-6 mb-4 text-white;
+}
+
+.markdown-content h2 {
+  @apply text-xl font-semibold mt-5 mb-3 text-white border-b border-border-color pb-2;
+}
+
+.markdown-content h3 {
+  @apply text-lg font-semibold mt-4 mb-2 text-gray-200;
+}
+
+.markdown-content p {
+  @apply mb-4 text-gray-300 leading-relaxed;
+}
+
+.markdown-content ul, .markdown-content ol {
+  @apply mb-4 pl-6 text-gray-300;
+}
+
+.markdown-content li {
+  @apply mb-2;
+}
+
+.markdown-content strong {
+  @apply text-white font-semibold;
+}
+
+.markdown-content em {
+  @apply text-gray-400 italic;
+}
+
+.markdown-content code {
+  @apply bg-input-bg px-1.5 py-0.5 rounded text-sm text-accent;
+}
+
+.markdown-content pre {
+  @apply bg-input-bg p-4 rounded-lg overflow-x-auto mb-4;
+}
+
+.markdown-content blockquote {
+  @apply border-l-4 border-accent pl-4 my-4 text-gray-400 italic;
+}
+
+.markdown-content a {
+  @apply text-accent hover:underline;
+}
+
+.markdown-content hr {
+  @apply border-border-color my-6;
+}
+
+/* Table styling for markdown */
+.markdown-content table {
+  @apply w-full border-collapse my-4 text-sm;
+}
+
+.markdown-content thead {
+  @apply bg-input-bg;
+}
+
+.markdown-content th {
+  @apply px-4 py-3 text-left font-semibold text-white border border-border-color;
+}
+
+.markdown-content td {
+  @apply px-4 py-3 text-gray-300 border border-border-color;
+}
+
+.markdown-content tbody tr {
+  @apply bg-sidebar hover:bg-sidebar-hover transition-colors;
+}
+
+.markdown-content tbody tr:nth-child(even) {
+  @apply bg-input-bg/50;
+}
+
+.markdown-content table code {
+  @apply text-xs;
+}
+
+/* Animation */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
